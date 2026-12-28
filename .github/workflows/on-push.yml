@@ -4,14 +4,14 @@ on: [push]
 
 jobs:
   run-build-and-deploy:
-    uses: octopusden/octopus-base/.github/workflows/common-py-build-deploy.yml@main
+    uses: octopusden/octopus-base/.github/workflows/common-py-build-deploy.yml@v3.7.1
     with:
       process_env: Test
       python_versions: "3"
     secrets: inherit
 
   build-push-docker-image:
-    uses: octopusden/octopus-base/.github/workflows/common-docker-build-deploy.yml@main
+    uses: octopusden/octopus-base/.github/workflows/common-docker-build-deploy.yml@v3.7.1
     with:
       tags: |
         ghcr.io/${{ github.repository }}:${{ github.ref_name }}
